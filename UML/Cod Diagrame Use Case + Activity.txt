@@ -1,0 +1,175 @@
+USE CASE
+
+
+
+@startuml
+left to right direction
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+
+skinparam usecase {
+    BackgroundColor #EAF2F8
+    BorderColor #2874A6
+}
+
+actor "Utilizator" as U
+actor "Administrator" as A
+actor "Serviciu de notificari" as N
+
+rectangle "Gestionarea cheltuielilor personale" {
+
+    package "Cont utilizator" {
+        usecase "Inregistrare" as UC1
+        usecase "Autentificare" as UC2
+        usecase "Modificare profil" as UC3
+    }
+
+    package "Gestionare tranzactii" {
+        usecase "Adaugare tranzactie" as UC4
+        usecase "Editare tranzactie" as UC5
+        usecase "Stergere tranzactie" as UC6
+        usecase "Vizualizare tranzactii" as UC7
+        usecase "Gestionare categorii" as UC8
+    }
+
+    package "Buget si rapoarte" {
+        usecase "Stabilire buget lunar" as UC9
+        usecase "Monitorizare buget" as UC10
+        usecase "Generare raport lunar" as UC11
+        usecase "Calculare venituri si cheltuieli" as UC12
+        usecase "Exportare raport" as UC13
+    }
+
+    package "Notificari" {
+        usecase "Primire notificari" as UC14
+        usecase "Avertizare depasire buget" as UC15
+    }
+
+    package "Administrare" {
+        usecase "Gestionare utilizatori" as UC16
+        usecase "Gestionare categorii globale" as UC17
+        usecase "Monitorizare aplicatie" as UC18
+    }
+}
+
+U --> UC1
+U --> UC2
+U --> UC3
+U --> UC4
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC8
+U --> UC9
+U --> UC10
+U --> UC11
+U --> UC13
+U --> UC14
+
+A --> UC16
+A --> UC17
+A --> UC18
+
+N --> UC14
+N --> UC15
+
+UC4 .> UC2 : <<include>>
+UC5 .> UC2 : <<include>>
+UC6 .> UC2 : <<include>>
+
+UC10 .> UC9 : <<include>>
+UC10 .> UC15 : <<extindere>>
+
+UC11 .> UC12 : <<include>>
+UC13 .> UC11 : <<extindere>>
+
+@enduml
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ACTIVITY
+
+
+@startuml
+
+skinparam shadowing false
+
+start
+
+:Utilizatorul acceseaza sectiunea Rapoarte;
+:Selecteaza luna si anul;
+:Apasa Generare raport;
+
+:Sistemul preia tranzactiile;
+
+if (Exista tranzactii?) then (Da)
+
+    :Filtreaza tranzactiile dupa perioada;
+    :Calculeaza totalul veniturilor;
+    :Calculeaza totalul cheltuielilor;
+    :Calculeaza soldul lunar;
+    :Grupeaza cheltuielile pe categorii;
+    :Genereaza graficele raportului;
+
+else (Nu)
+
+    :Afiseaza mesajul "Nu exista tranzactii";
+    :Solicita selectarea altei perioade;
+    stop
+
+endif
+
+:Afiseaza raportul lunar;
+
+if (Utilizatorul doreste export?) then (Da)
+
+    :Selecteaza formatul PDF sau Excel;
+    :Genereaza fisierul;
+    :Salveaza raportul;
+    :Confirma exportarea;
+
+else (Nu)
+
+    :Pastreaza raportul pe ecran;
+
+endif
+
+:Revine la dashboard;
+
+stop
+
+@enduml
